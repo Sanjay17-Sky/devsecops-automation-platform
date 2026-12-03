@@ -7,7 +7,7 @@ on:
         branches: [main]
 
 jobs:
-    build-and-test:
+    test-and-build:
         runs-on : ubuntu-latest
         steps:
             - name: Checkout source code
@@ -25,7 +25,7 @@ jobs:
 
             - name : Run Automated Tests
               run: |
-                pytest -v
+                python -mpytest -v
             
             - name: Build Docker Image
               run: |
