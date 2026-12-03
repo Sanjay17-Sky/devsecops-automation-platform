@@ -38,4 +38,4 @@ jobs:
                 format: "table"
                 exit-code: "0"
                 ignore-unfixed: true
-                severity: "High,Critical"
+                severity: "HIGH,CRITICAL"
