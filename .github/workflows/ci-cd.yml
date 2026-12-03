@@ -29,7 +29,7 @@ jobs:
             
             - name: Build Docker Image
               run: |
-                docker build -t devsecops-platform:v1 .
+                docker build -t devsecops-platform:v2 .
 
             - name: Run Trivy security scan for vulnerabilities
               uses: aquasecurity/trivy-action@v0.36.0
