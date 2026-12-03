@@ -30,3 +30,12 @@ jobs:
             - name: Build Docker Image
               run: |
                 docker build -t devsecops-platform:v1 .
+
+            - name: Run Trivy security scan for vulnerabilities
+              uses: aquasecurity/trivy-action@v0.36.0
+              with:
+                image-ref: devsecops-platform:v1
+                format: "table"
+                exit-code: "0"
+                ignore-unfixed: true
+                severity: "High,Critical"
