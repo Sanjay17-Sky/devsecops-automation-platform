@@ -13,7 +13,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 #upgrade vulnerable python packages
-RUN python -mpip install --no-cache-dir --upgrade \
+RUN python -m pip install --no-cache-dir --upgrade \
     "jaraco.context>=6.1.0" \
     "wheel>=0.46.2"
 
