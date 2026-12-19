@@ -12,11 +12,6 @@ COPY requirements.txt .
 #install application dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
-#upgrade vulnerable python packages
-RUN python -m pip install --no-cache-dir --upgrade \
-    "jaraco.context==6.1.0" \
-    "wheel==0.46.2"
-
 #copy application code    
 COPY app/ ./app/
 
@@ -26,4 +21,4 @@ USER appuser
 
 EXPOSE 5000
 
-CMD ["gunicorn", "--bind", "0.0.0:5000", "app.main:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app.main:app"]
